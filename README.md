@@ -34,7 +34,7 @@ If you want to just run the example, use the [docker compose yaml](/docker-compo
 
 ## Simple Usage
 
-Make sure the types passed to your  below matches the name of your interface above. You don't have to use `RedisStore`. You can make your own or use SqliteStore or RedisStore. [See below](#extending-the-store).
+Make sure the types passed to your below matches the name of your interface above. You don't have to use `RedisStore`. You can make your own or use SqliteStore or RedisStore. [See below](#extending-the-store).
 
 ```ts
 const interface SimpleSession {
@@ -87,10 +87,10 @@ Two supported lines, mirroring how the Elysia ecosystem itself ships. The 2.0 li
 published as a **prerelease** because the Elysia it targets is itself a beta -- a plain `2.0.1`
 would resolve as stable for `@2` and misrepresent that:
 
-| dist-tag | version | Elysia |
-|---|---|---|
-| `latest` | `0.1.x` | 1.4.x |
-| `next` | `2.0.x-beta.N` | 2.0.0-beta.x |
+| dist-tag | version        | Elysia       |
+| -------- | -------------- | ------------ |
+| `latest` | `0.1.x`        | 1.4.x        |
+| `next`   | `2.0.x-beta.N` | 2.0.0-beta.x |
 
 `npm i @extend-therapy/elysia-external-session` gets the 1.4-compatible build;
 `@next` gets the 2.0 one.

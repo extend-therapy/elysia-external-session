@@ -3,8 +3,7 @@ import { Type } from "typebox";
 import { beforeAll, describe, expect, it } from "bun:test";
 import SessionPlugin, { SqliteStore } from "../src";
 
-process.env.ENCRYPTION_KEY =
-  "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+process.env.ENCRYPTION_KEY = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 /**
  * Elysia 2.0 runs `derive` post-validation, so a session resolved only there
@@ -46,7 +45,7 @@ const app = new Elysia()
       await ctx.sessionHandler.createSession({ session: { user: "alice" } }),
     ),
   }))
-  .guard({}, guarded =>
+  .guard({}, (guarded) =>
     guarded
       // Pre-validation guard, the thing this test exists for.
       .onTransform((ctx: any) => {

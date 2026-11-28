@@ -11,7 +11,10 @@
  * so this splits on the first `=` only and leaves the value untouched apart from
  * URI decoding, which is what set the value in the first place.
  */
-export const readRawCookie = (header: string | null | undefined, name: string): string | undefined => {
+export const readRawCookie = (
+  header: string | null | undefined,
+  name: string,
+): string | undefined => {
   if (!header) return undefined;
   for (const part of header.split(";")) {
     const eq = part.indexOf("=");
