@@ -16,9 +16,9 @@ describe("SqliteStore", () => {
         expires_at INTEGER
       )
     `);
-    store = new SqliteStore({ 
-      db, 
-      expiresAfter: { minutes: 1 } 
+    store = new SqliteStore({
+      db,
+      expiresAfter: { minutes: 1 },
     });
   });
 
@@ -44,7 +44,7 @@ describe("SqliteStore", () => {
   test("should delete session", async () => {
     const sessionId = "delete-me";
     await store.set({ sessionId, session: { data: 123 } });
-    
+
     const deleted = await store.delete({ sessionId });
     expect(deleted).toBe(true);
 
@@ -57,7 +57,7 @@ describe("SqliteStore", () => {
     // Set store with very short expiration
     const shortStore = new SqliteStore({
       db,
-      expiresAfter: { seconds: -1 } // Already expired
+      expiresAfter: { seconds: -1 }, // Already expired
     });
 
     await shortStore.set({ sessionId, session: { val: "old" } });

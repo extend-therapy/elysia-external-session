@@ -11,17 +11,17 @@ describe("BunRedisStore", () => {
 
   const store = new BunRedisStore({
     redisClient: mockRedisClient,
-    expiresAfter: { minutes: 1 }
+    expiresAfter: { minutes: 1 },
   });
 
   test("should call redis get and return parsed data", async () => {
     const sessionId = "test-id";
     const sessionData = { foo: "bar" };
-    
+
     mockRedisClient.get.mockImplementation(() => Promise.resolve(JSON.stringify(sessionData)));
 
     const retrieved = await store.get({ sessionId });
-    
+
     expect(mockRedisClient.get).toHaveBeenCalledWith(`session:${sessionId}`);
     expect(mockRedisClient.expire).toHaveBeenCalled();
     expect(retrieved).toEqual(sessionData);
@@ -37,7 +37,7 @@ describe("BunRedisStore", () => {
       `session:${sessionId}`,
       JSON.stringify(sessionData),
       "EX",
-      60
+      60,
     );
   });
 

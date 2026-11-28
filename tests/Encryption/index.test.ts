@@ -8,7 +8,7 @@ describe("Encryption", () => {
     const encryption = new Encryption(testKey);
     const originalValue = "hello-world-session-id";
     const encrypted = await encryption.encrypt(originalValue);
-    
+
     expect(encrypted).not.toBe(originalValue);
     expect(typeof encrypted).toBe("string");
 
@@ -49,7 +49,7 @@ describe("Encryption", () => {
   test("should throw error if key length is invalid for aes-256", () => {
     const shortKey = "abcdef";
     expect(() => new Encryption(shortKey)).toThrow(
-      "AES 256 of all types requires 32 bytes of data in hex encoding for the key"
+      "AES 256 of all types requires 32 bytes of data in hex encoding for the key",
     );
   });
 
@@ -58,12 +58,12 @@ describe("Encryption", () => {
     const value = "same-value";
     const encrypted1 = await encryption.encrypt(value);
     const encrypted2 = await encryption.encrypt(value);
-    
+
     expect(encrypted1).not.toBe(encrypted2);
-    
+
     const decrypted1 = await encryption.decrypt(encrypted1);
     const decrypted2 = await encryption.decrypt(encrypted2);
-    
+
     expect(decrypted1).toBe(value);
     expect(decrypted2).toBe(value);
   });

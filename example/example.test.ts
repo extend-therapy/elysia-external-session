@@ -13,8 +13,7 @@ import { moduleRouter } from "./moduleRouter";
 // loads them in that order. A bare `bun test` walks example/ first and the whole
 // file failed to load, taking its four tests with it -- which is exactly what
 // the publish workflow runs, so releases broke while PR CI stayed green.
-process.env.ENCRYPTION_KEY =
-  "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+process.env.ENCRYPTION_KEY = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 // This doesn't have to extend anything anymore - it just has to be JSON serializable
 // What does that mean?
